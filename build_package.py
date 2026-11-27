@@ -20,7 +20,7 @@ def main() -> None:
     com = OUT / "com_applicenses.zip"
     plg = OUT / "plg_webservices_applicenses.zip"
     mod = OUT / "mod_applicenses.zip"
-    pkg = OUT / "pkg_applicenses-1.2.0.zip"
+    pkg = OUT / "pkg_applicenses-1.2.1.zip"
     zip_tree(ROOT / "com_applicenses", com)
     zip_tree(ROOT / "plg_webservices_applicenses", plg)
     zip_tree(ROOT / "mod_applicenses", mod)

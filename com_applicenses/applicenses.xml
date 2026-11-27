@@ -5,7 +5,7 @@
 	<creationDate>November 2026</creationDate>
 	<copyright>(C) 2026 Applicenses</copyright>
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-	<version>1.2.0</version>
+	<version>1.2.1</version>
 	<description>COM_APPLICENSES_XML_DESCRIPTION</description>
 	<namespace path="src">Ermakov\Component\Applicenses</namespace>
 
@@ -13,12 +13,12 @@
 
 	<install>
 		<sql>
-			<file driver="mysql" charset="utf8mb4">sql/install.mysql.utf8.sql</file>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
 		</sql>
 	</install>
 	<uninstall>
 		<sql>
-			<file driver="mysql" charset="utf8mb4">sql/uninstall.mysql.utf8.sql</file>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
 		</sql>
 	</uninstall>
 
@@ -51,6 +51,7 @@
 			<filename>config.xml</filename>
 			<folder>forms</folder>
 			<folder>services</folder>
+			<folder>sql</folder>
 			<folder>src</folder>
 			<folder>tmpl</folder>
 		</files>

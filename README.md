@@ -1,8 +1,13 @@
-# Applicenses 1.2.0
+# Applicenses 1.2.1
 
-Компонент Joomla **5.3+ / 6** для лицензий приложений: выпуск ключа, кому он выдан, справочник приложений, срок, отзыв, привязка серийного номера. Языки: русский, белорусский, английский.
+**Скачать установщик:** [pkg_applicenses-1.2.1.zip](https://github.com/GrafAtRuss/applicenses/releases/download/v1.2.1/pkg_applicenses-1.2.1.zip)
 
-Устанавливайте **pkg_applicenses-1.2.0.zip** через Система → Установка → Расширения. Поверх 1.0.0 и 1.1.0 тоже. Пакет ставит `com_applicenses`, модуль сайта `mod_applicenses` и включает плагин «Веб-службы — Applicenses».
+Устанавливайте этот zip через Система → Установка → Расширения, в том числе поверх 1.0–1.2.0. Пакет ставит `com_applicenses`, модуль сайта `mod_applicenses` и включает плагин «Веб-службы — Applicenses». Нужна Joomla 5.3 или 6. Языки: русский, белорусский, английский.
+
+## 1.2.1
+
+- Таблицы `#__applicenses_licenses`, `#__applicenses_apps` и `#__applicenses_log` создаются и при первой установке, и при обновлении. В 1.2.0 установщик Joomla пропускал SQL: он принимает только `charset="utf8"` и ищет файл в `administrator/components/com_applicenses/sql/`.
+- Убран вызов `MVCComponent::setRouterFactory()`. Этого метода нет в Joomla 5 и 6. SEF регистрирует собственный класс компонента через `RouterServiceTrait`.
 
 ## Что умеет
 
