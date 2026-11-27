@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="details">
+		<field
+			name="id"
+			type="hidden"
+		/>
+		<field
+			name="title"
+			type="text"
+			label="COM_APPLICENSES_FIELD_APP_TITLE"
+			description="COM_APPLICENSES_FIELD_APP_TITLE_DESC"
+			required="true"
+			maxlength="255"
+		/>
+		<field
+			name="code"
+			type="text"
+			label="COM_APPLICENSES_FIELD_APP_CODE"
+			description="COM_APPLICENSES_FIELD_APP_CODE_DESC"
+			required="true"
+			maxlength="64"
+			pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,63}"
+		/>
+		<field
+			name="note"
+			type="textarea"
+			label="COM_APPLICENSES_FIELD_NOTE"
+			rows="4"
+			maxlength="5000"
+		/>
+	</fieldset>
+</form>

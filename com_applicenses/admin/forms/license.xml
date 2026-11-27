@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+	<fieldset name="details">
+		<field
+			name="id"
+			type="hidden"
+		/>
+		<field
+			name="issued_to"
+			type="text"
+			label="COM_APPLICENSES_FIELD_ISSUED_TO"
+			description="COM_APPLICENSES_FIELD_ISSUED_TO_DESC"
+			maxlength="255"
+		/>
+		<field
+			name="app_id"
+			type="sql"
+			label="COM_APPLICENSES_FIELD_APP"
+			description="COM_APPLICENSES_FIELD_APP_DESC"
+			query="SELECT id, title AS label FROM #__applicenses_apps ORDER BY title"
+			key_field="id"
+			value_field="label"
+			required="true"
+		/>
+		<field
+			name="note"
+			type="textarea"
+			label="COM_APPLICENSES_FIELD_NOTE"
+			rows="4"
+			maxlength="5000"
+		/>
+		<field
+			name="expires_at"
+			type="calendar"
+			label="COM_APPLICENSES_FIELD_EXPIRES"
+			description="COM_APPLICENSES_FIELD_EXPIRES_DESC"
+			showtime="true"
+			filter="user_utc"
+			translateformat="true"
+		/>
+		<field
+			name="status"
+			type="list"
+			label="COM_APPLICENSES_FIELD_STATUS"
+			default="active"
+			>
+			<option value="active">COM_APPLICENSES_STATUS_ACTIVE</option>
+			<option value="revoked">COM_APPLICENSES_STATUS_REVOKED</option>
+		</field>
+		<field
+			name="clear_serial"
+			type="checkbox"
+			label="COM_APPLICENSES_FIELD_CLEAR_SERIAL"
+			description="COM_APPLICENSES_FIELD_CLEAR_SERIAL_DESC"
+			value="1"
+		/>
+	</fieldset>
+</form>

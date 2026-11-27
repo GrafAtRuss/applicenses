@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<metadata>
+	<layout title="COM_APPLICENSES_ACTIVATE_VIEW_TITLE" option="COM_APPLICENSES_ACTIVATE_VIEW_OPTION">
+		<message><![CDATA[COM_APPLICENSES_ACTIVATE_VIEW_DESC]]></message>
+	</layout>
+</metadata>

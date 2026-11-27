@@ -1,0 +1,19 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "com_applicenses",
+  "version": "1.2.0",
+  "description": "Applicenses styles",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "com_applicenses.admin",
+      "type": "style",
+      "uri": "com_applicenses/css/admin.css"
+    },
+    {
+      "name": "com_applicenses.site",
+      "type": "style",
+      "uri": "com_applicenses/css/site.css"
+    }
+  ]
+}

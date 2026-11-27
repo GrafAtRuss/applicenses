@@ -1,0 +1,127 @@
+.applicenses-offline {
+  max-width: 36rem;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #fffdf8;
+  color: #1c1915;
+  border: 1px solid #e4dccb;
+  border-radius: 1rem;
+}
+
+.applicenses-offline h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.applicenses-lead {
+  margin: 0 0 1.25rem;
+  color: #5c564c;
+}
+
+.applicenses-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.applicenses-form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.applicenses-form input,
+.applicenses-form select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #d9d0c1;
+  border-radius: 0.6rem;
+  font: inherit;
+  background: #fff;
+  color: #1c1915;
+}
+
+.applicenses-form button {
+  justify-self: start;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: #0f6e56;
+  color: #f4fff9;
+  font: inherit;
+  cursor: pointer;
+}
+
+.applicenses-apps {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.applicenses-apps legend {
+  margin-bottom: 0.15rem;
+  font-size: 0.85rem;
+}
+
+.applicenses-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #d9d0c1;
+  border-radius: 0.6rem;
+  background: #fff;
+}
+
+.applicenses-choice input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.applicenses-result {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+}
+
+.applicenses-result.is-ok {
+  background: #e5f4ee;
+}
+
+.applicenses-result.is-bad {
+  background: #f8e8e6;
+}
+
+.applicenses-result-code {
+  margin: 0 0 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.applicenses-result dl {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.8rem 0 0;
+}
+
+.applicenses-result dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.applicenses-result dt {
+  color: #5c564c;
+}
+
+.applicenses-result dd {
+  margin: 0;
+  text-align: right;
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="webservices" method="upgrade">
+	<name>plg_webservices_applicenses</name>
+	<author>Ermakov</author>
+	<creationDate>November 2026</creationDate>
+	<copyright>(C) 2026 Applicenses</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<version>1.2.0</version>
+	<description>PLG_WEBSERVICES_APPLICENSES_XML_DESCRIPTION</description>
+	<namespace path="src">Joomla\Plugin\WebServices\Applicenses</namespace>
+	<files>
+		<folder plugin="applicenses">services</folder>
+		<folder>src</folder>
+	</files>
+	<languages>
+		<language tag="en-GB">language/en-GB/plg_webservices_applicenses.ini</language>
+		<language tag="en-GB">language/en-GB/plg_webservices_applicenses.sys.ini</language>
+		<language tag="ru-RU">language/ru-RU/plg_webservices_applicenses.ini</language>
+		<language tag="ru-RU">language/ru-RU/plg_webservices_applicenses.sys.ini</language>
+		<language tag="be-BY">language/be-BY/plg_webservices_applicenses.ini</language>
+		<language tag="be-BY">language/be-BY/plg_webservices_applicenses.sys.ini</language>
+	</languages>
+</extension>

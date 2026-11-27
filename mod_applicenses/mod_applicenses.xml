@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+	<name>MOD_APPLICENSES</name>
+	<author>Ermakov</author>
+	<creationDate>November 2026</creationDate>
+	<copyright>(C) 2026 Applicenses</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>1.2.0</version>
+	<description>MOD_APPLICENSES_XML_DESCRIPTION</description>
+	<namespace path="src">Ermakov\Module\Applicenses</namespace>
+	<files>
+		<filename module="mod_applicenses">mod_applicenses.php</filename>
+		<folder>services</folder>
+		<folder>src</folder>
+		<folder>tmpl</folder>
+	</files>
+	<languages>
+		<language tag="en-GB">language/en-GB/mod_applicenses.ini</language>
+		<language tag="en-GB">language/en-GB/mod_applicenses.sys.ini</language>
+		<language tag="ru-RU">language/ru-RU/mod_applicenses.ini</language>
+		<language tag="ru-RU">language/ru-RU/mod_applicenses.sys.ini</language>
+		<language tag="be-BY">language/be-BY/mod_applicenses.ini</language>
+		<language tag="be-BY">language/be-BY/mod_applicenses.sys.ini</language>
+	</languages>
+</extension>

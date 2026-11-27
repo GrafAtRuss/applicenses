@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+	<name>Applicenses Package</name>
+	<packagename>applicenses</packagename>
+	<version>1.2.0</version>
+	<creationDate>November 2026</creationDate>
+	<author>Ermakov</author>
+	<license>GNU General Public License version 2 or later</license>
+	<packager>Ermakov</packager>
+	<description><![CDATA[
+		<p><strong>Applicenses</strong> для Joomla 5.3 и Joomla 6.</p>
+		<p>Выпуск и отзыв лицензионных ключей в админке, из других компонентов (PHP) и по админскому Web Services API. У ключа задаётся, кому он выдан, и одно приложение из справочника. Приложение присылает ключ, серийный номер и кодовое имя: первая активация привязывает номер только если ключ, приложение и действующий статус уже связаны, повторная сверяет ключ, приложение, серийный номер и статус. В ответе срок действия и кому выдан ключ. Страница офлайн-активации с SEF, такой же модуль сайта. Языки: русский, белорусский, английский.</p>
+	]]></description>
+	<scriptfile>script.php</scriptfile>
+	<files folder="packages">
+		<file type="component" id="com_applicenses">com_applicenses.zip</file>
+		<file type="module" id="mod_applicenses" client="site">mod_applicenses.zip</file>
+		<file type="plugin" id="applicenses" group="webservices">plg_webservices_applicenses.zip</file>
+	</files>
+</extension>

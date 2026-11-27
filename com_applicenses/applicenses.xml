@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+	<name>com_applicenses</name>
+	<author>Ermakov</author>
+	<creationDate>November 2026</creationDate>
+	<copyright>(C) 2026 Applicenses</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<version>1.2.0</version>
+	<description>COM_APPLICENSES_XML_DESCRIPTION</description>
+	<namespace path="src">Ermakov\Component\Applicenses</namespace>
+
+	<scriptfile>script.php</scriptfile>
+
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8mb4">sql/install.mysql.utf8.sql</file>
+		</sql>
+	</install>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8mb4">sql/uninstall.mysql.utf8.sql</file>
+		</sql>
+	</uninstall>
+
+	<files folder="site">
+		<folder>src</folder>
+		<folder>tmpl</folder>
+	</files>
+	<languages folder="site/language">
+		<language tag="en-GB">en-GB/com_applicenses.ini</language>
+		<language tag="en-GB">en-GB/com_applicenses.sys.ini</language>
+		<language tag="ru-RU">ru-RU/com_applicenses.ini</language>
+		<language tag="ru-RU">ru-RU/com_applicenses.sys.ini</language>
+		<language tag="be-BY">be-BY/com_applicenses.ini</language>
+		<language tag="be-BY">be-BY/com_applicenses.sys.ini</language>
+	</languages>
+
+	<media destination="com_applicenses" folder="media">
+		<filename>joomla.asset.json</filename>
+		<folder>css</folder>
+	</media>
+
+	<administration>
+		<menu>COM_APPLICENSES</menu>
+		<submenu>
+			<menu link="option=com_applicenses&amp;view=licenses">COM_APPLICENSES_LICENSES</menu>
+			<menu link="option=com_applicenses&amp;view=apps">COM_APPLICENSES_APPS</menu>
+		</submenu>
+		<files folder="admin">
+			<filename>access.xml</filename>
+			<filename>config.xml</filename>
+			<folder>forms</folder>
+			<folder>services</folder>
+			<folder>src</folder>
+			<folder>tmpl</folder>
+		</files>
+		<languages folder="admin/language">
+			<language tag="en-GB">en-GB/com_applicenses.ini</language>
+			<language tag="en-GB">en-GB/com_applicenses.sys.ini</language>
+			<language tag="ru-RU">ru-RU/com_applicenses.ini</language>
+			<language tag="ru-RU">ru-RU/com_applicenses.sys.ini</language>
+			<language tag="be-BY">be-BY/com_applicenses.ini</language>
+			<language tag="be-BY">be-BY/com_applicenses.sys.ini</language>
+		</languages>
+	</administration>
+
+	<api>
+		<files folder="api">
+			<folder>src</folder>
+		</files>
+	</api>
+</extension>

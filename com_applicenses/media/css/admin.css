@@ -1,0 +1,48 @@
+.applicenses-key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.03em;
+}
+
+.applicenses-key-lg {
+  font-size: 1.15rem;
+}
+
+.applicenses-label {
+  margin: 0 0 0.2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--template-text-dark, #5c5c5c);
+}
+
+.applicenses-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.applicenses-badge.is-idle {
+  background: #f4f1ea;
+  color: #3f3a32;
+}
+
+.applicenses-badge.is-bound {
+  background: #e5f4ee;
+  color: #0f6e56;
+}
+
+.applicenses-badge.is-expired {
+  background: #f8efd8;
+  color: #8a5a10;
+}
+
+.applicenses-badge.is-revoked {
+  background: #f8e8e6;
+  color: #9d2c2c;
+}
+
+.applicenses-log li + li {
+  margin-top: 0.75rem;
+}
