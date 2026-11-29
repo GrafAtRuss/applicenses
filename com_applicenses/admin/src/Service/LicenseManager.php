@@ -754,8 +754,10 @@ final class LicenseManager
         if (!$admin) {
             $payload = $this->withClientExpiry($payload);
             $serial = $row ? ($this->nullable($row->serial ?? null) ?? '') : '';
+            $app = $row ? (string) ($row->app_code ?? '') : '';
+            $expires = $row ? $this->nullable($row->expires_at ?? null) : null;
             $payload['secret'] = $row && $serial !== ''
-                ? ActivationSeal::seal((string) $row->license_key, $serial)
+                ? ActivationSeal::seal((string) $row->license_key, $serial, $app, $expires)
                 : null;
         }
 
@@ -782,6 +784,7 @@ final class LicenseManager
 
         if (!$admin) {
             $payload = $this->withClientExpiry($payload);
+            $payload['secret'] = null;
         }
 
         return $payload;
@@ -801,7 +804,6 @@ final class LicenseManager
         $payload['issued_to'] = (string) ($license['issued_to'] ?? '');
         $payload['expires_at'] = $license['expires_at'] ?? null;
         $payload['expired'] = (bool) ($license['expired'] ?? false);
-        $payload['secret'] = null;
 
         return $payload;
     }

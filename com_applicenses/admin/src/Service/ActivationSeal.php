@@ -19,13 +19,22 @@ use Joomla\CMS\Factory;
  *   nonce (12) || tag (16) || ciphertext
  * AES-256-GCM, no additional data. The key is SHA-256 of the secret.
  * The nonce is the first 12 bytes of HMAC-SHA256(key, "applicenses-seal-v1\n" + plaintext),
- * so the same pair always produces the same code. Plaintext is serial + "\n" + key.
+ * so the same pair always produces the same code.
+ * Plaintext lines: serial, license key, application code, expiry or "-".
  */
 final class ActivationSeal
 {
-    public static function seal(string $licenseKey, string $serial): string
+    /**
+     * Shared with applications that must check a code without calling the site.
+     * A custom value in the component options replaces it. A 64-hex value left by
+     * 1.2.2 was random and is replaced, because no application had that value.
+     */
+    public const DEFAULT_SECRET = 'c4e1a9b27f63d058e1b4a6c9d2f78031a5e6c8b0d4f9172e6a3b8c1d5e0f4a27';
+
+    public static function seal(string $licenseKey, string $serial, string $app = '', ?string $expiresAt = null): string
     {
-        $plain = $serial . "\n" . $licenseKey;
+        $expires = ($expiresAt === null || trim($expiresAt) === '') ? '-' : trim($expiresAt);
+        $plain = $serial . "\n" . $licenseKey . "\n" . $app . "\n" . $expires;
         $key = hash('sha256', self::secret(), true);
         $nonce = substr(hash_hmac('sha256', "applicenses-seal-v1\n" . $plain, $key, true), 0, 12);
         $tag = '';
@@ -39,10 +48,12 @@ final class ActivationSeal
     }
 
     /**
-     * @return array{serial: string, key: string}|null
+     * @return array{serial: string, key: string, app: string, expires_at: string}|null
      */
     public static function open(string $code, ?string $secret = null): ?array
     {
+        $code = trim($code);
+
         if (!str_starts_with($code, 'APPL1.')) {
             return null;
         }
@@ -63,13 +74,20 @@ final class ActivationSeal
             return null;
         }
 
-        $split = explode("\n", $plain, 2);
+        $parts = explode("\n", $plain);
 
-        if (count($split) !== 2 || $split[0] === '' || $split[1] === '') {
+        if (count($parts) < 2 || $parts[0] === '' || $parts[1] === '') {
             return null;
         }
 
-        return ['serial' => $split[0], 'key' => $split[1]];
+        $expires = $parts[3] ?? '-';
+
+        return [
+            'serial' => $parts[0],
+            'key' => $parts[1],
+            'app' => $parts[2] ?? '',
+            'expires_at' => $expires === '-' ? '' : $expires,
+        ];
     }
 
     private static function secret(): string
@@ -83,10 +101,22 @@ final class ActivationSeal
         $params = ComponentHelper::getParams('com_applicenses');
         $secret = trim((string) $params->get('seal_secret', ''));
 
-        if ($secret !== '') {
-            return $cached = $secret;
+        if ($secret === '' || self::isAbandonedRandom($secret)) {
+            $secret = self::DEFAULT_SECRET;
+            self::store($secret);
+            $params->set('seal_secret', $secret);
         }
 
+        return $cached = $secret;
+    }
+
+    private static function isAbandonedRandom(string $secret): bool
+    {
+        return $secret !== self::DEFAULT_SECRET && preg_match('/^[0-9a-f]{64}$/', $secret) === 1;
+    }
+
+    private static function store(string $secret): void
+    {
         $db = Factory::getDbo();
         $query = $db->getQuery(true)
             ->select($db->quoteName('params'))
@@ -99,24 +129,13 @@ final class ActivationSeal
             $stored = [];
         }
 
-        $existing = trim((string) ($stored['seal_secret'] ?? ''));
-
-        if ($existing !== '') {
-            $params->set('seal_secret', $existing);
-
-            return $cached = $existing;
-        }
-
-        $stored['seal_secret'] = bin2hex(random_bytes(32));
+        $stored['seal_secret'] = $secret;
         $update = $db->getQuery(true)
             ->update($db->quoteName('#__extensions'))
             ->set($db->quoteName('params') . ' = ' . $db->quote((string) json_encode($stored, JSON_UNESCAPED_UNICODE)))
             ->where($db->quoteName('type') . ' = ' . $db->quote('component'))
             ->where($db->quoteName('element') . ' = ' . $db->quote('com_applicenses'));
         $db->setQuery($update)->execute();
-        $params->set('seal_secret', $stored['seal_secret']);
-
-        return $cached = $stored['seal_secret'];
     }
 
     private static function base64url(string $raw): string
