@@ -125,3 +125,29 @@
   margin: 0;
   text-align: right;
 }
+
+.applicenses-secret {
+  margin-top: 0.9rem;
+}
+
+.applicenses-secret p {
+  margin: 0;
+}
+
+.applicenses-secret-hint {
+  margin-top: 0.2rem;
+  color: #5c564c;
+  font-size: 0.85rem;
+}
+
+.applicenses-secret code {
+  display: block;
+  margin-top: 0.45rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  word-break: break-all;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  user-select: all;
+}

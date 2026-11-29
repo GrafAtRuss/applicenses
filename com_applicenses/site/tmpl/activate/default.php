@@ -42,6 +42,13 @@ $ok = !empty($result['ok']);
 					</div>
 				</dl>
 			<?php endif; ?>
+			<?php if ($ok && !empty($result['secret'])) : ?>
+				<div class="applicenses-secret">
+					<p><?php echo Text::_('COM_APPLICENSES_FIELD_SECRET'); ?></p>
+					<p class="applicenses-secret-hint"><?php echo Text::_('COM_APPLICENSES_OFFLINE_SECRET_HINT'); ?></p>
+					<code><?php echo $this->escape((string) $result['secret']); ?></code>
+				</div>
+			<?php endif; ?>
 		</div>
 	<?php endif; ?>
 

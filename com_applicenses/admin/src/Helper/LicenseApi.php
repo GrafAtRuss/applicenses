@@ -31,7 +31,7 @@ use Joomla\CMS\Factory;
  * LicenseApi::setExpiry($id, '2028-01-01 00:00:00');
  * LicenseApi::setExpiryByKey($key, null);
  * $check = LicenseApi::activate($key, $serial, null, '', 'kafedra');
- * // $check['issued_to'], $check['expires_at'], $check['ok'], $check['code']
+ * // $check['issued_to'], $check['expires_at'], $check['secret'], $check['ok'], $check['code']
  */
 final class LicenseApi
 {

@@ -48,4 +48,5 @@ $check = LicenseApi::activate($key, 'SN-1001', null, 'Кафедра 1.4', 'kafe
 // $check['ok']
 // $check['issued_to'] — кому выдан ключ
 // $check['expires_at'] — срок UTC или null, если ключ бессрочный
+// $check['secret'] — код, зашифрованный из серийного номера и ключа; null, если активация не прошла
 // $check['code'] = activated | valid | invalid_key | revoked | expired | app_required | app_mismatch | serial_mismatch | bad_request

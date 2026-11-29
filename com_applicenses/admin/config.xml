@@ -10,6 +10,15 @@
 			maxlength="8"
 		/>
 		<field
+			name="seal_secret"
+			type="text"
+			label="COM_APPLICENSES_SEAL_SECRET"
+			description="COM_APPLICENSES_SEAL_SECRET_DESC"
+			default=""
+			maxlength="128"
+			filter="string"
+		/>
+		<field
 			name="allow_cors"
 			type="radio"
 			label="COM_APPLICENSES_ALLOW_CORS"
