@@ -1,8 +1,12 @@
-# Applicenses 1.2.4
+# Applicenses 1.2.5
 
-**Скачать установщик:** [pkg_applicenses-1.2.4.zip](https://github.com/GrafAtRuss/applicenses/releases/download/v1.2.4/pkg_applicenses-1.2.4.zip)
+**Скачать установщик:** [pkg_applicenses-1.2.5.zip](https://github.com/GrafAtRuss/applicenses/releases/download/v1.2.5/pkg_applicenses-1.2.5.zip)
 
-Устанавливайте этот zip через Система → Установка → Расширения, в том числе поверх 1.0–1.2.3. Пакет ставит `com_applicenses`, модуль сайта `mod_applicenses` и включает плагин «Веб-службы — Applicenses». Нужна Joomla 5.3 или 6. Языки: русский, белорусский, английский.
+Устанавливайте этот zip через Система → Установка → Расширения, в том числе поверх 1.0–1.2.4. Пакет ставит `com_applicenses`, модуль сайта `mod_applicenses` и включает плагин «Веб-службы — Applicenses». Нужна Joomla 5.3 или 6. Языки: русский, белорусский, английский.
+
+## 1.2.5
+
+- Модуль и страница активации сами регистрируют стиль `com_applicenses.site`. Раньше на странице другого компонента Joomla писала, что такого стиля нет в реестре.
 
 ## 1.2.4
 

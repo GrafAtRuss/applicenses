@@ -47,8 +47,30 @@ class Dispatcher extends AbstractModuleDispatcher
         $data['result'] = $app->getUserState('mod_applicenses.result');
         $app->setUserState('mod_applicenses.result', null);
         $data['apps'] = (new AppCatalog())->list();
-        $app->getDocument()->getWebAssetManager()->useStyle('com_applicenses.site');
+        $this->useSiteStyle($app);
 
         return $data;
+    }
+
+    /**
+     * The component registry is loaded only when com_applicenses is the active page.
+     * A module on any other page has to load it itself.
+     */
+    private function useSiteStyle(\Joomla\CMS\Application\CMSApplicationInterface $app): void
+    {
+        $document = $app->getDocument();
+
+        if (!method_exists($document, 'getWebAssetManager')) {
+            return;
+        }
+
+        $assets = $document->getWebAssetManager();
+        $assets->getRegistry()->addExtensionRegistryFile('com_applicenses');
+
+        if (!$assets->assetExists('style', 'com_applicenses.site')) {
+            $assets->registerStyle('com_applicenses.site', 'com_applicenses/css/site.css');
+        }
+
+        $assets->useStyle('com_applicenses.site');
     }
 }

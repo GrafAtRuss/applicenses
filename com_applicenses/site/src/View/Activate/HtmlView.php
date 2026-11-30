@@ -23,7 +23,19 @@ class HtmlView extends BaseHtmlView
         $this->result = $app->getUserState('com_applicenses.activate.result');
         $app->setUserState('com_applicenses.activate.result', null);
         $this->apps = (new AppCatalog())->list();
-        $app->getDocument()->getWebAssetManager()->useStyle('com_applicenses.site');
+
+        $document = $app->getDocument();
+
+        if (method_exists($document, 'getWebAssetManager')) {
+            $assets = $document->getWebAssetManager();
+            $assets->getRegistry()->addExtensionRegistryFile('com_applicenses');
+
+            if (!$assets->assetExists('style', 'com_applicenses.site')) {
+                $assets->registerStyle('com_applicenses.site', 'com_applicenses/css/site.css');
+            }
+
+            $assets->useStyle('com_applicenses.site');
+        }
 
         parent::display($tpl);
     }
