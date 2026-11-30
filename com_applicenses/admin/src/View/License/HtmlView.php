@@ -33,7 +33,11 @@ class HtmlView extends BaseHtmlView
             $this->log = (new LicenseManager())->logFor($id, 15);
         }
 
-        Factory::getApplication()->getDocument()->getWebAssetManager()->useStyle('com_applicenses.admin');
+        $assets = Factory::getApplication()->getDocument()->getWebAssetManager();
+        $assets->useStyle('com_applicenses.admin');
+        // Save and Apply call document.formvalidator. Without this script the click does nothing.
+        $assets->useScript('form.validate');
+        $assets->useScript('keepalive');
 
         $isNew = $id === 0;
         ToolbarHelper::title(Text::_($isNew ? 'COM_APPLICENSES_NEW' : 'COM_APPLICENSES_EDIT'), 'key');

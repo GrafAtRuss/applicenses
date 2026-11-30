@@ -25,7 +25,11 @@ class HtmlView extends BaseHtmlView
             throw new \RuntimeException(implode("\n", $errors), 500);
         }
 
-        Factory::getApplication()->getDocument()->getWebAssetManager()->useStyle('com_applicenses.admin');
+        $assets = Factory::getApplication()->getDocument()->getWebAssetManager();
+        $assets->useStyle('com_applicenses.admin');
+        // Save and Apply call document.formvalidator. Without this script the click does nothing.
+        $assets->useScript('form.validate');
+        $assets->useScript('keepalive');
 
         $isNew = (int) ($this->item->id ?? 0) === 0;
         ToolbarHelper::title(Text::_($isNew ? 'COM_APPLICENSES_APP_NEW' : 'COM_APPLICENSES_APP_EDIT'), 'cube');
